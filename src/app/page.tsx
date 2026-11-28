@@ -1,111 +1,13 @@
 import Link from "next/link";
 import ImageGallery from "./components/ImageGallery";
-
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "@id": "https://www.aaronsiddiky.com/#person",
-  name: "Aaron Siddiky",
-  url: "https://www.aaronsiddiky.com",
-  image: {
-    "@type": "ImageObject",
-    url: "https://www.aaronsiddiky.com/siddikypic.png",
-    width: 800,
-    height: 800,
-    caption: "Aaron Siddiky",
-  },
-  description:
-    "American entrepreneur, computer scientist, and investor. Co-Founder and CEO of Anticipate. Tech Investments Analyst at New Enterprise Associates (NEA). Computer Science student at Columbia University.",
-  jobTitle: "Co-Founder & CEO",
-  birthDate: "2006-07-11",
-  nationality: {
-    "@type": "Country",
-    name: "United States",
-  },
-  mainEntityOfPage: {
-    "@type": "WebPage",
-    "@id": "https://www.aaronsiddiky.com",
-  },
-  worksFor: [
-    {
-      "@type": "Organization",
-      name: "Anticipate",
-      url: "https://www.useanticipate.com",
-      description:
-        "Consumer AI start-up building general user models to make AI that helps without you needing to ask for it",
-      founder: {
-        "@id": "https://www.aaronsiddiky.com/#person",
-      },
-    },
-    {
-      "@type": "Organization",
-      name: "New Enterprise Associates",
-      alternateName: "NEA",
-      url: "https://www.nea.com",
-      description: "Venture capital firm",
-    },
-  ],
-  alumniOf: {
-    "@type": "CollegeOrUniversity",
-    name: "Columbia University",
-    url: "https://www.columbia.edu",
-  },
-  knowsAbout: [
-    "Artificial Intelligence",
-    "Computer Science",
-    "Entrepreneurship",
-    "Venture Capital",
-    "Consumer AI",
-    "Software Engineering",
-  ],
-  award: [
-    "2024 Carl M. Brukenfeld Class of 1927 Memorial Named Scholar at Columbia University",
-    "Full-ride Scholarship Recipient",
-    "2024 Columbia Engineering Fast Pitch — 3rd Place",
-  ],
-  sameAs: [
-    "https://www.linkedin.com/in/AaronSiddiky",
-    "https://github.com/AaronSiddiky",
-    "https://x.com/AaronSiddiky",
-    "https://twitter.com/AaronSiddiky",
-  ],
-  subjectOf: [
-    {
-      "@type": "NewsArticle",
-      headline: "Behind the Business: AxaBlock",
-      url: "https://www.kare11.com/article/money/business/behind-the-business/cant-stop-scrolling-minnesota-high-school-seniors-want-to-help/89-1bce2dfb-6a5c-49ce-a244-6ff6ab036fc2",
-      publisher: {
-        "@type": "NewsMediaOrganization",
-        name: "KARE 11",
-      },
-    },
-  ],
-};
-
-const websiteJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "@id": "https://www.aaronsiddiky.com/#website",
-  url: "https://www.aaronsiddiky.com",
-  name: "Aaron Siddiky",
-  description:
-    "Official website of Aaron Siddiky — entrepreneur, computer scientist, and investor.",
-  publisher: {
-    "@id": "https://www.aaronsiddiky.com/#person",
-  },
-};
+import JsonLd from "./components/JsonLd";
+import { personJsonLd, websiteJsonLd } from "@/lib/person";
 
 export default function Home() {
   return (
     <main className="bg-white font-serif min-h-screen">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
-      />
+      <JsonLd data={personJsonLd} />
+      <JsonLd data={websiteJsonLd} />
 
       {/* Hero Section with Images */}
       <section className="flex flex-col lg:flex-row gap-12 px-8 md:px-16 lg:px-24 py-8 items-center">
