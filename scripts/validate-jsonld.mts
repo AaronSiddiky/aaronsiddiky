@@ -89,23 +89,45 @@ function extractJsonLd(html: string): unknown[] {
   return blocks;
 }
 
+/** Visible markup only. Script payloads, including JSON-LD, are removed first. */
+function visibleText(html: string): string {
+  return html.replace(/<script[\s\S]*?<\/script>/gi, "");
+}
+
+function assertMiddleNameIsStructuredDataOnly(html: string, label: string) {
+  const visible = visibleText(html);
+  assert.equal(
+    visible.includes("Ahmed"),
+    false,
+    `${label} visible text must not include the middle name`,
+  );
+  assert.ok(
+    html.includes("Ahmed"),
+    `${label} JSON-LD must still include the middle name`,
+  );
+}
+
 async function assertRendered(baseUrl: string) {
   const root = baseUrl.replace(/\/$/, "");
 
   const homeResponse = await fetch(`${root}/`);
   assert.equal(homeResponse.status, 200, "homepage status");
-  const homeBlocks = extractJsonLd(await homeResponse.text());
+  const homeHtml = await homeResponse.text();
+  const homeBlocks = extractJsonLd(homeHtml);
   assert.deepEqual(homeBlocks[0], JSON.parse(serializeJsonLd(personJsonLd)));
   assert.deepEqual(homeBlocks[1], JSON.parse(serializeJsonLd(websiteJsonLd)));
+  assertMiddleNameIsStructuredDataOnly(homeHtml, "homepage");
 
   const aboutResponse = await fetch(`${root}/about`);
   assert.equal(aboutResponse.status, 200, "about status");
-  const aboutBlocks = extractJsonLd(await aboutResponse.text());
+  const aboutHtml = await aboutResponse.text();
+  const aboutBlocks = extractJsonLd(aboutHtml);
   assert.equal(aboutBlocks.length, 1, "about page has a single JSON-LD script");
   assert.deepEqual(
     aboutBlocks[0],
     JSON.parse(serializeJsonLd(aboutProfilePageJsonLd)),
   );
+  assertMiddleNameIsStructuredDataOnly(aboutHtml, "about page");
 
   console.log(`Rendered JSON-LD matches the shared source at ${root}`);
 }
