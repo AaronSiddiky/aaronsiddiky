@@ -82,8 +82,8 @@ export default function About() {
           <div className="flex flex-col md:flex-row gap-10 items-start">
             <div className="w-full md:w-1/3 flex-shrink-0">
               <img
-                src="/1749767419417.jpg"
-                alt="Aaron Siddiky portrait"
+                src="/about.jpg"
+                alt="Aaron Siddiky in a suit in front of Butler Library at Columbia University"
                 className="w-full rounded-2xl object-cover"
               />
             </div>

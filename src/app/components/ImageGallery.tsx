@@ -6,7 +6,7 @@ const images = [
   { id: 1, type: "image" as const, src: "/award.jpeg", alt: "Aaron Siddiky receiving award" },
   { id: 2, type: "image" as const, src: "/graduation.JPG", alt: "Aaron Siddiky at graduation" },
   { id: 3, type: "image" as const, src: "/kare11.png", alt: "KARE11 NBC news coverage of Aaron Siddiky" },
-  { id: 4, type: "image" as const, src: "/speaker.JPEG", alt: "Aaron Siddiky speaking at event" },
+  { id: 4, type: "image" as const, src: "/1749767419444.jpg", alt: "Aaron Siddiky with arms crossed beside stone columns" },
 ];
 
 export default function ImageGallery() {
