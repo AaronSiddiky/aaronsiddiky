@@ -1,4 +1,3 @@
-import Link from "next/link";
 import ImageGallery from "./components/ImageGallery";
 
 const personJsonLd = {
@@ -148,16 +147,6 @@ export default function Home() {
               service after Skype shut down, an AI consumer start-up that
               builds general user models, and a social betting app when I was
               16.
-            </p>
-
-            <p className="text-black">
-              <Link
-                href="/blog"
-                className="border-b border-black hover:bg-black hover:text-white transition-colors"
-              >
-                Every sunday I post my thoughts
-              </Link>{" "}
-              on the tech landscape, and early and late stage buyside dealflow.
             </p>
 
             <p className="text-black">
